@@ -1,0 +1,8 @@
+flask
+
+sqlalchemy
+flask_sqlalchemy
+
+flask_wtf
+wtforms
+bootstrap_flask
