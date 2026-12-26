@@ -3,7 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}{% endblock %}</title>
-</head>
+    <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="{{ url_for('static', filename='images/icon.png') }}"
+    />
+
+    {% if page_style %}
+        <link
+                href="{{ url_for('static', filename=page_style) }}"
+                rel="stylesheet"
+        />
+    {% endif %}</head>
 <body>
     {% block body %}{% endblock %}
 </body>

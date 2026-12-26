@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% set page_style = None %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+<main>
+    <h1>Login</h1>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        {{ loginForm.hidden_tag() }}
+        {% for error in loginForm.csrf_token.errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+
+        <div>
+            {{ loginForm.email.label }}
+            {{ loginForm.email(autocomplete="email", placeholder="abc@example.com") }}
+            {% for error in loginForm.email.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            {{ loginForm.password.label }}
+            {{ loginForm.password(autocomplete="current-password", placeholder="••••••••") }}
+            {% for error in loginForm.password.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        {% with items = get_flashed_messages(with_categories=true) %}
+            {% for cat, text in items %}
+                <div class="alert alert-{{ cat }}">{{ text }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {{ loginForm.submit() }}
+    </form>
+</main>
+{% endblock %}

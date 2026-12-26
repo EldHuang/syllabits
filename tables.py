@@ -1,4 +1,6 @@
 from datetime import datetime, time
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
 
 from flask_sqlalchemy import SQLAlchemy
 from enum import StrEnum
@@ -11,6 +13,8 @@ class Base(DeclarativeBase):
     pass
 
 db = SQLAlchemy(model_class=Base)
+ph = PasswordHasher()
+
 
 class User(UserMixin, db.Model):
     __tablename__ = "users"
@@ -38,6 +42,12 @@ class User(UserMixin, db.Model):
         back_populates="user", uselist=False, foreign_keys="UserSettings.user_id"
     )
 
+    def check_password(self, password: str) -> bool:
+        try:
+            ph.verify(self.password, password)
+            return True
+        except VerifyMismatchError:
+            return False
 
 class ThemeMode(StrEnum):
     LIGHT = "light"

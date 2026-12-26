@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% set page_style = None %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+  <h1>Dashboard</h1>
+  <p>Welcome, {{ current_user.email }}!</p>
+    <a href="{{ url_for("logout") }}"><button>Logout</button></a>
+{% endblock %}

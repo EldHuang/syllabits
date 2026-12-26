@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% set page_style = None %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+<main>
+    <h1>Register</h1>
+    <form method="post" action="{{ url_for('register') }}">
+        {{ registerForm.hidden_tag() }}
+
+        <div>
+            {{ registerForm.username.label }}
+            {{ registerForm.username(autocomplete="username", placeholder="John_") }}
+            {% for error in registerForm.username.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            {{ registerForm.email.label }}
+            {{ registerForm.email(autocomplete="email", placeholder="abc@example.com") }}
+            {% for error in registerForm.email.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            {{ registerForm.password.label }}
+            {{ registerForm.password(autocomplete="new-password", placeholder="••••••••") }}
+            {% for error in registerForm.password.errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        {{ registerForm.submit() }}
+    </form>
+</main>
+{% endblock %}

@@ -1,7 +1,16 @@
 {% extends "base.html" %}
+{% set page_style='css/styles.css' %}
 
-{% block title %}Syllabits{% endblock %}
+{% block title %}Syllabits{% endblock %}}
 
 {% block body %}
+    <h1>Syllabits - Home</h1>
 
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}"><button>Dashboard</button></a>
+        <a href="{{ url_for('logout') }}"><button>Logout</button></a>
+    {% else %}
+        <a href="{{ url_for('register') }}"><button>Register</button></a>
+        <a href="{{ url_for('login') }}"><button>Login</button></a>
+    {% endif %}
 {% endblock %}
